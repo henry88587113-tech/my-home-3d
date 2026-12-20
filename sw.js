@@ -3,8 +3,8 @@
 // · HTML·CSS·JS(앱 껍데기)는 항상 네트워크 우선(no-cache 재검증) → 오프라인일 때만 캐시 사용.
 //   (옛 캐시가 폰에 남아 새 배포가 늦게 보이던 문제를 막기 위해 network-first)
 // · 나머지 요청(이미지 등)은 서비스 워커가 가로채지 않습니다.
-const VERSION = 'myhome3d-v2-2026-12-20-mh2';
-const V = '20261220-mh2';
+const VERSION = 'myhome3d-v3-2026-12-20-mh3';
+const V = '20261220-mh3';
 const CORE = [
   './',
   './index.html',

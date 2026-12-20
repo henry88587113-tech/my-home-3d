@@ -1,24 +1,24 @@
 // 🏠 우리 집 · 일상 3D — 3D 우리 집 플레이 화면 (양방향 미션 · 모드 A 듣고 실행 / 모드 B 말로 시키기)
 // · 황금 레퍼런스 UX: 모바일 기본 3D 80%+ 오픈 · 맨 위 1줄 📍 지금 할 일 내비 배지 · 좌하단 작은 패드 · 우하단 방 이동 퀵 칩
 // · 바닥 빛나는 화살표 · 목표 앞 [👆 클릭하세요] 큰 버튼 → 방 행동 선택 팝업 → 생활 스티커!
-import { createStage, THREE } from '../three/engine.js?v=20261220-mh2';
-import { createAvatar } from '../three/avatar.js?v=20261220-mh2';
-import { createHouse } from '../three/house3d.js?v=20261220-mh2';
-import { t, tFor, esc } from '../core/i18n.js?v=20261220-mh2';
-import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261220-mh2';
-import * as sfx from '../core/sfx.js?v=20261220-mh2';
-import { speak, stopSpeak } from '../core/tts.js?v=20261220-mh2';
-import * as store from '../core/store.js?v=20261220-mh2';
-import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261220-mh2';
-import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261220-mh2';
-import { langDropHtml, HUB_URL } from './common.js?v=20261220-mh2';
-import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261220-mh2';
+import { createStage, THREE } from '../three/engine.js?v=20261220-mh3';
+import { createAvatar } from '../three/avatar.js?v=20261220-mh3';
+import { createHouse } from '../three/house3d.js?v=20261220-mh3';
+import { t, tFor, esc } from '../core/i18n.js?v=20261220-mh3';
+import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261220-mh3';
+import * as sfx from '../core/sfx.js?v=20261220-mh3';
+import { speak, stopSpeak } from '../core/tts.js?v=20261220-mh3';
+import * as store from '../core/store.js?v=20261220-mh3';
+import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261220-mh3';
+import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261220-mh3';
+import { langDropHtml, HUB_URL } from './common.js?v=20261220-mh3';
+import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261220-mh3';
 import {
   ROOMS, ROOM_MAP, ACTIONS, ACTION_MAP, MISSIONS, TOTAL_MISSIONS, HOUSE, SPAWN,
   pickMission, missionSay, missionTitle, stepRequirement, stepAction, stepRoom, roomSpot, roomFace,
   actionTitle, missionStepCount,
-} from '../data/home.js?v=20261220-mh2';
-import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep, normOf } from '../data/commands.js?v=20261220-mh2';
+} from '../data/home.js?v=20261220-mh3';
+import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep, normOf } from '../data/commands.js?v=20261220-mh3';
 
 const PHASE = { GO: 'go', WALK: 'walk', DOOR: 'door', POPUP: 'popup', RECEIPT: 'receipt', DONE: 'done' };
 const MOVE_KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };

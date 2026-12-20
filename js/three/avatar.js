@@ -1,5 +1,5 @@
 // 🏠 우리 집 · 일상 3D — 3D 집 친구 아바타 (걷기/듣기/가리키기/축하/움직임)
-import { THREE } from './engine.js?v=20261220-mh2';
+import { THREE } from './engine.js?v=20261220-mh3';
 
 const SKIN = '#f7cfa8';
 const HAIR = '#2b1d16';
