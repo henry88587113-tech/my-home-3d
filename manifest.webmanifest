@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "🏠 우리 집 · 일상 3D — 6개 공간 양방향 미션",
+  "short_name": "우리 집 3D",
+  "description": "말하면 3D 아바타가 걸어가 행동하는 우리 집! 거실·주방·욕실·침실·현관·세탁실/베란다 6개 공간에서 24개 미션을 깨고 생활 스티커를 모아요!",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf7ee",
+  "theme_color": "#c9653a",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
