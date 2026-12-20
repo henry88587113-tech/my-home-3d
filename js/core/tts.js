@@ -1,10 +1,16 @@
-// 🏠 우리 집 · 일상 3D — AI 안내 듣기 (0원 브라우저 TTS · 천천히 모드 0.75배속)
-// · 한국어(ko-KR) · English(en-US)를 학습 언어에 맞춰 또박또박 읽어 줍니다.
-// · 음성이 없는 기기에서도 게임이 막히지 않도록 조용히 false 를 돌려줍니다.
+// 🏠 우리 집 · 일상 3D — AI 안내 듣기 (성우 음성 neural TTS 1순위 · 브라우저 TTS 자동 폴백)
+// · 1순위: younggo-voice-api 성우 음성 (한국어 ko-KR-SunHiNeural · English en-US-JennyNeural · 0원)
+// · 3초 타임아웃·오프라인·오류 → 즉시 브라우저 내장 speechSynthesis 폴백 (게임이 막히지 않음)
+// · 천천히 모드 0.75배속 → 성우 서버 rate 파라미터(-25%)로 반영
+import { neuralSpeak, stopNeural } from './neural-tts.js?v=20261220-mh2';
+
 const LANG_TAG = { ko: 'ko-KR', en: 'en-US' };
+let seq = 0;
 
 export function ttsSupported() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  if (typeof window === 'undefined') return false;
+  const browser = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  return browser || typeof fetch === 'function';
 }
 
 export function pickVoice(langTag) {
@@ -22,28 +28,22 @@ export function pickVoice(langTag) {
 }
 
 export function stopSpeak() {
-  try { if (ttsSupported()) window.speechSynthesis.cancel(); } catch (_) {}
+  seq += 1;
+  try { stopNeural(); } catch (_) {}
+  try { if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
 }
 
-/**
- * @param {string} text
- * @param {'ko'|'en'} lang
- * @param {{rate?: number, pitch?: number, tag?: string}} opts  rate 0.75 = 천천히 모드
- * @returns {Promise<boolean>} 실제 발화를 시작했으면 true
- */
-export function speak(text, lang = 'ko', opts = {}) {
-  const clean = String(text || '').replace(/[🏙️🔊🇰🇷🇺🇸👇]/g, '').trim();
-  const rate = Number(opts.rate) || 1;
-  const langTag = LANG_TAG[lang] || 'ko-KR';
-  try { window.__mhLastTts = { text: clean, lang: langTag, rate, tag: opts.tag || '', ts: Date.now() }; try { window.__rlLastTts = window.__mhLastTts; } catch (_) {} } catch (_) {}
-  if (!clean || !ttsSupported()) return Promise.resolve(false);
+/** 2순위: 브라우저 내장 음성 (기존 동작 그대로 — 성우 음성 실패 시 즉시 폴백) */
+function browserSpeak(clean, langTag, rate, pitch, alive) {
   return new Promise((resolve) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { resolve(false); return; }
+    if (!alive()) { resolve(false); return; }
     try {
       window.speechSynthesis.cancel();
       const u = new window.SpeechSynthesisUtterance(clean);
       u.lang = langTag;
       u.rate = rate;
-      u.pitch = opts.pitch ?? 1.05;
+      u.pitch = pitch ?? 1.05;
       u.volume = 1;
       const v = pickVoice(langTag);
       if (v) u.voice = v;
@@ -57,4 +57,39 @@ export function speak(text, lang = 'ko', opts = {}) {
       setTimeout(() => finish(true), guard);
     } catch (_) { resolve(false); }
   });
+}
+
+/**
+ * @param {string} text
+ * @param {'ko'|'en'} lang
+ * @param {{rate?: number, pitch?: number, tag?: string}} opts  rate 0.75 = 천천히 모드
+ * @returns {Promise<boolean>} 실제 발화를 시작했으면 true
+ */
+export function speak(text, lang = 'ko', opts = {}) {
+  const clean = String(text || '').replace(/[🏙️🔊🇰🇷🇺🇸👇]/g, '').trim();
+  const rate = Number(opts.rate) || 1;
+  const langTag = LANG_TAG[lang] || 'ko-KR';
+  const meta = { text: clean, lang: langTag, rate, tag: opts.tag || '', ts: Date.now(), engine: '' };
+  try { window.__mhLastTts = meta; try { window.__rlLastTts = meta; } catch (_) {} } catch (_) {}
+  if (!clean) return Promise.resolve(false);
+
+  stopSpeak(); // 이전 성우 음성·브라우저 음성 모두 중단 (겹침 방지)
+  const my = ++seq;
+  const alive = () => my === seq;
+
+  return (async () => {
+    // 1순위: 성우 음성 (younggo-voice-api)
+    let result = 'failed';
+    const onPlay = () => { try { meta.engine = 'neural'; } catch (_) {} };
+    try { result = await neuralSpeak(clean, { lang: langTag, rate, pitch: opts.pitch, onPlay }); } catch (_) { result = 'failed'; }
+    if (!alive() || result === 'cancelled') return false;
+    if (result === 'neural') {
+      try { meta.engine = 'neural'; } catch (_) {}
+      return true;
+    }
+    if (result === 'empty') return false;
+    // 2순위: 브라우저 내장 음성 — 오프라인·타임아웃·오류 시 즉시 폴백
+    try { meta.engine = 'browser'; } catch (_) {}
+    return await browserSpeak(clean, langTag, rate, opts.pitch, alive);
+  })();
 }
