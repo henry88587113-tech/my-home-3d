@@ -3,7 +3,7 @@
 // · 새로고침 · 앱을 껐다 켜도 그대로 남습니다. 서버·로그인·결제 0원.
 import {
   MISSIONS, MISSION_MAP, ROOMS, ROOM_MAP, ACTIONS, TOTAL_MISSIONS, missionStepCount, missionTitle, buildSticker,
-} from '../data/home.js?v=20261221-ctrl3';
+} from '../data/home.js?v=20261221-ctrl4';
 
 const KEY = 'mh3d_v1';
 const LANG_KEY = 'mh3d_learning_lang_v1';

@@ -1,8 +1,8 @@
 // 🏠 우리 집 · 일상 3D — 홈(랜딩): 첫 화면에서 3D 우리 집으로 바로 출발!
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl3';
-import { header, bindHeader, openHowTo, footer } from './common.js?v=20261221-ctrl3';
-import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261221-ctrl3';
-import { ROOMS, ACTIONS } from '../data/home.js?v=20261221-ctrl3';
+import { t, esc } from '../core/i18n.js?v=20261221-ctrl4';
+import { header, bindHeader, openHowTo, footer } from './common.js?v=20261221-ctrl4';
+import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261221-ctrl4';
+import { ROOMS, ACTIONS } from '../data/home.js?v=20261221-ctrl4';
 
 export function mountHome(root, { rerender } = {}) {
   const sm = summary();
