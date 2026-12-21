@@ -460,7 +460,7 @@ body.play-mode { overflow: hidden; }
 /* 펼친 플레이 패널 (데스크톱: 왼쪽 카드 · 모바일: 하단에서 올라오는 시트) */
 .play-panel { position: absolute; left: 8px; right: 8px; bottom: 46px; z-index: 28; max-height: 58vh; overflow-y: auto; background: #fffaf4; border: 2px solid #ffe2a6; border-radius: 20px; padding: 12px 14px 12px; box-shadow: 0 -10px 34px rgba(0, 0, 0, .28); }
 .play-panel.m-collapsed { display: none; }
-.play-panel.desktop { left: 14px; right: auto; top: 58px; bottom: auto; width: 344px; max-height: calc(100% - 240px); border-radius: 20px; border: 2px solid #ffe2a6; box-shadow: 0 12px 30px rgba(20, 40, 20, .22); }
+.play-panel.desktop { left: 14px; right: auto; top: 58px; bottom: auto; width: 344px; max-height: calc(100% - 262px); /* 20261221-ctrl1: 1024×600에서 좌하단 D-패드(138px)와 겹치지 않게 */ border-radius: 20px; border: 2px solid #ffe2a6; box-shadow: 0 12px 30px rgba(20, 40, 20, .22); }
 .pp-empty { font-size: 13px; color: var(--ink2); }
 .pp-head .pp-kicker { font-size: 11px; font-weight: 900; color: var(--green); letter-spacing: .3px; }
 .pp-head h2 { font-size: 19px; color: var(--navy); margin-top: 2px; letter-spacing: -.4px; }
@@ -836,4 +836,20 @@ body.slow-mode .mc-hint { font-size: 13px; }
   .mc-hint { font-size: 11px; }
   .mc-step { font-size: 11.5px; padding: 3px 8px; margin-top: 3px; }
   .mc-dots { margin-top: 2px; }
+}
+
+/* ================= 20261221-ctrl1 — 시선 회전 필 ◀ 🔄 ▶ (드래그 없이 누르는 회전 · 360°) ================= */
+.cam-ctl { position: absolute; right: 14px; bottom: 14px; z-index: 12; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(8, 20, 44, .72); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.cam-ctl .cam-btn { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 15px; font-weight: 900; line-height: 1; display: grid; place-items: center; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.cam-ctl .cam-btn:hover { background: rgba(255, 255, 255, .28); }
+.cam-ctl .cam-btn.active, .cam-ctl .cam-btn:active { background: linear-gradient(135deg, #ffcf5a, #f59e0b); color: #3d2500; transform: scale(.95); }
+@media (min-width: 981px) {
+  .cam-ctl { left: 50%; right: auto; transform: translateX(-50%); bottom: 156px; }
+}
+@media (max-width: 980px) {
+  .cam-ctl { left: 50%; right: auto; transform: translateX(-50%); bottom: 139px; padding: 3px; gap: 3px; }
+  .cam-ctl .cam-btn { width: 36px; height: 36px; font-size: 13.5px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .cam-ctl { display: none; }
 }

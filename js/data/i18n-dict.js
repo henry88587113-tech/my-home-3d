@@ -106,7 +106,7 @@ export const DICT = {
   'play.clickHere': ['👆 클릭하세요', '👆 Click here', '👆 クリックしてください', '👆 点这里', '👆 Nhấn vào đây', '👆 Klik di sini', '👆 Pulsa aquí'],
   'play.clickHereSub': ['{place}에서 할 일을 해요', 'Do the task in the {place}', '{place}でやることをします', '在{place}做事', 'Làm việc cần làm ở {place}', 'Lakukan tugas di {place}', 'Haz la tarea en {place}'],
   'play.walking': ['아바타가 걸어가고 있어요…', 'Your avatar is on the way…', 'アバターが向かっています…', '角色正在走过去……', 'Nhân vật đang đi tới…', 'Avatar sedang berjalan ke sana…', 'Tu avatar va en camino…'],
-  'play.langKo': ['🇰🇷 한국어', '🇰🇷 한국어', '🇰🇷 韓国語', '🇰🇷 韩语', '🇰🇷 Tiếng Hàn', '🇰🇷 Bahasa Korea', '🇰🇷 Coreano'],
+  'play.langKo': ['🇰🇷 한국어', '🇰🇷 Korean', '🇰🇷 韓国語', '🇰🇷 韩语', '🇰🇷 Tiếng Hàn', '🇰🇷 Bahasa Korea', '🇰🇷 Coreano'],
   'play.slowOn': ['🐢 천천히 ON', '🐢 Slow ON', '🐢 ゆっくり ON', '🐢 慢速 开', '🐢 Chậm BẬT', '🐢 Pelan AKTIF', '🐢 Lento SÍ'],
   'play.slowOff': ['⚡ 천천히 OFF', '⚡ Slow OFF', '⚡ ゆっくり OFF', '⚡ 慢速 关', '⚡ Chậm TẮT', '⚡ Pelan MATI', '⚡ Lento NO'],
   'play.hint': ['힌트', 'Hint', 'ヒント', '提示', 'Gợi ý', 'Petunjuk', 'Pista'],
@@ -263,4 +263,9 @@ export const DICT = {
   'pwa.close': ['닫기', 'Close', '閉じる', '关闭', 'Đóng', 'Tutup', 'Cerrar'],
   'pwa.note': ['설치해도 100% 무료 · 광고 없음 · 로그인 없음', 'Still 100% free · no ads · no login', 'インストールしても100%無料・広告なし・ログインなし', '安装后依然100%免费·无广告·无需登录', 'Cài vẫn 100% miễn phí · không quảng cáo · không cần đăng nhập', 'Tetap 100% gratis · tanpa iklan · tanpa login', 'Sigue siendo 100% gratis · sin anuncios · sin inicio de sesión'],
   'pwa.installed': ['설치됨', 'Installed', 'インストール済み', '已安装', 'Đã cài', 'Terpasang', 'Instalada'],
+  // ---------- 20261221-ctrl1: 오른쪽 시선 회전 필 ◀ 🔄 ▶ ----------
+  'cam.group': ['시선 360도 회전', 'Turn view 360°', '視点を360度回す', '视角360度旋转', 'Xoay góc nhìn 360°', 'Putar pandangan 360°', 'Girar vista 360°'],
+  'cam.left': ['왼쪽으로 시선 돌리기', 'Turn view left', '視点を左へ回す', '向左转动视角', 'Xoay góc nhìn sang trái', 'Putar pandangan ke kiri', 'Girar vista a la izquierda'],
+  'cam.right': ['오른쪽으로 시선 돌리기', 'Turn view right', '視点を右へ回す', '向右转动视角', 'Xoay góc nhìn sang phải', 'Putar pandangan ke kanan', 'Girar vista a la derecha'],
+  'cam.reset': ['시선 초기화', 'Reset view', '視点をリセット', '重置视角', 'Đặt lại góc nhìn', 'Atur ulang pandangan', 'Restablecer vista'],
 };

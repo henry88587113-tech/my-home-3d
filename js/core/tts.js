@@ -2,7 +2,7 @@
 // · 1순위: younggo-voice-api 성우 음성 (한국어 ko-KR-SunHiNeural · English en-US-JennyNeural · 0원)
 // · 3초 타임아웃·오프라인·오류 → 즉시 브라우저 내장 speechSynthesis 폴백 (게임이 막히지 않음)
 // · 천천히 모드 0.75배속 → 성우 서버 rate 파라미터(-25%)로 반영
-import { neuralSpeak, stopNeural } from './neural-tts.js?v=20261220-mh3';
+import { neuralSpeak, stopNeural } from './neural-tts.js?v=20261221-ctrl1';
 
 const LANG_TAG = { ko: 'ko-KR', en: 'en-US' };
 let seq = 0;

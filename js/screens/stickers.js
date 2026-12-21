@@ -1,11 +1,11 @@
 // 🏠 우리 집 · 일상 3D — 🎒 내 스티커 도감 (6개 공간 · 모은 생활 스티커 + 한/영 문장 🔊 다시 듣기)
-import { t, esc } from '../core/i18n.js?v=20261220-mh3';
-import { header, bindHeader, footer } from './common.js?v=20261220-mh3';
-import * as sfx from '../core/sfx.js?v=20261220-mh3';
-import { speak, stopSpeak } from '../core/tts.js?v=20261220-mh3';
-import * as store from '../core/store.js?v=20261220-mh3';
-import { ROOMS, ROOM_MAP, MISSION_MAP } from '../data/home.js?v=20261220-mh3';
-import { fmtDate as fmtTs } from '../core/ui.js?v=20261220-mh3';
+import { t, esc } from '../core/i18n.js?v=20261221-ctrl1';
+import { header, bindHeader, footer } from './common.js?v=20261221-ctrl1';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl1';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl1';
+import * as store from '../core/store.js?v=20261221-ctrl1';
+import { ROOMS, ROOM_MAP, MISSION_MAP } from '../data/home.js?v=20261221-ctrl1';
+import { fmtDate as fmtTs } from '../core/ui.js?v=20261221-ctrl1';
 
 function stickerCard(r) {
   const p = ROOM_MAP[r.roomId] || { emoji: '⭐', accent: '#e0733a', ko: { name: '' } };

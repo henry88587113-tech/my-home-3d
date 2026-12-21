@@ -1,14 +1,14 @@
 // 🏠 우리 집 · 일상 3D — 앱 라우터 (#/ , #/play, #/play?mode=2d, #/stickers, #/admin)
-import { mountHome } from './screens/home.js?v=20261220-mh3';
-import { mountPlay } from './screens/play.js?v=20261220-mh3';
-import { mountStickers } from './screens/stickers.js?v=20261220-mh3';
-import { mountAdmin } from './screens/admin.js?v=20261220-mh3';
-import { closeModal } from './core/ui.js?v=20261220-mh3';
-import { initPwa } from './core/pwa.js?v=20261220-mh3';
-import { getLang, setLang, LANGS } from './core/i18n.js?v=20261220-mh3';
-import * as store from './core/store.js?v=20261220-mh3';
-import { MISSIONS, auditMissionOrder, pickMission, TOTAL_MISSIONS, ROOMS, ACTIONS } from './data/home.js?v=20261220-mh3';
-import { parseCommand, suggestCommandForStep } from './data/commands.js?v=20261220-mh3';
+import { mountHome } from './screens/home.js?v=20261221-ctrl1';
+import { mountPlay } from './screens/play.js?v=20261221-ctrl1';
+import { mountStickers } from './screens/stickers.js?v=20261221-ctrl1';
+import { mountAdmin } from './screens/admin.js?v=20261221-ctrl1';
+import { closeModal } from './core/ui.js?v=20261221-ctrl1';
+import { initPwa } from './core/pwa.js?v=20261221-ctrl1';
+import { getLang, setLang, LANGS } from './core/i18n.js?v=20261221-ctrl1';
+import * as store from './core/store.js?v=20261221-ctrl1';
+import { MISSIONS, auditMissionOrder, pickMission, TOTAL_MISSIONS, ROOMS, ACTIONS } from './data/home.js?v=20261221-ctrl1';
+import { parseCommand, suggestCommandForStep } from './data/commands.js?v=20261221-ctrl1';
 
 const root = document.getElementById('app');
 let cleanup = null;

@@ -1,24 +1,24 @@
 // 🏠 우리 집 · 일상 3D — 3D 우리 집 플레이 화면 (양방향 미션 · 모드 A 듣고 실행 / 모드 B 말로 시키기)
 // · 황금 레퍼런스 UX: 모바일 기본 3D 80%+ 오픈 · 맨 위 1줄 📍 지금 할 일 내비 배지 · 좌하단 작은 패드 · 우하단 방 이동 퀵 칩
 // · 바닥 빛나는 화살표 · 목표 앞 [👆 클릭하세요] 큰 버튼 → 방 행동 선택 팝업 → 생활 스티커!
-import { createStage, THREE } from '../three/engine.js?v=20261220-mh3';
-import { createAvatar } from '../three/avatar.js?v=20261220-mh3';
-import { createHouse } from '../three/house3d.js?v=20261220-mh3';
-import { t, tFor, esc } from '../core/i18n.js?v=20261220-mh3';
-import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261220-mh3';
-import * as sfx from '../core/sfx.js?v=20261220-mh3';
-import { speak, stopSpeak } from '../core/tts.js?v=20261220-mh3';
-import * as store from '../core/store.js?v=20261220-mh3';
-import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261220-mh3';
-import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261220-mh3';
-import { langDropHtml, HUB_URL } from './common.js?v=20261220-mh3';
-import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261220-mh3';
+import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl1';
+import { createAvatar } from '../three/avatar.js?v=20261221-ctrl1';
+import { createHouse } from '../three/house3d.js?v=20261221-ctrl1';
+import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl1';
+import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl1';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl1';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl1';
+import * as store from '../core/store.js?v=20261221-ctrl1';
+import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl1';
+import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl1';
+import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl1';
+import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl1';
 import {
   ROOMS, ROOM_MAP, ACTIONS, ACTION_MAP, MISSIONS, TOTAL_MISSIONS, HOUSE, SPAWN,
   pickMission, missionSay, missionTitle, stepRequirement, stepAction, stepRoom, roomSpot, roomFace,
   actionTitle, missionStepCount,
-} from '../data/home.js?v=20261220-mh3';
-import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep, normOf } from '../data/commands.js?v=20261220-mh3';
+} from '../data/home.js?v=20261221-ctrl1';
+import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep, normOf } from '../data/commands.js?v=20261221-ctrl1';
 
 const PHASE = { GO: 'go', WALK: 'walk', DOOR: 'door', POPUP: 'popup', RECEIPT: 'receipt', DONE: 'done' };
 const MOVE_KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
@@ -170,6 +170,11 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       </div>
 
       <div class="quick-chips" id="pg-quick" aria-label="quick move"></div>
+      <div class="cam-ctl" id="pg-camctl" role="group" aria-label="${esc(t('cam.group'))}">
+        <button type="button" class="cam-btn" data-cam="left" aria-label="${esc(t('cam.left'))}" title="${esc(t('cam.left'))}">◀</button>
+        <button type="button" class="cam-btn cam-reset" data-cam="reset" aria-label="${esc(t('cam.reset'))}" title="${esc(t('cam.reset'))}">🔄</button>
+        <button type="button" class="cam-btn" data-cam="right" aria-label="${esc(t('cam.right'))}" title="${esc(t('cam.right'))}">▶</button>
+      </div>
 
       <div class="dock-area" id="pg-dockarea">
         <div class="assistant-bubble hide" id="pg-bubble" role="status" aria-live="polite"></div>
@@ -348,6 +353,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     stage.scene.add(avatar.root);
     house.setAvatar(avatar);
     stage.addUpdate((dt, t, realDt) => {
+      if (rotHold) { const nowRot = performance.now(); const rdt = Math.min(0.3, Math.max(0, (nowRot - (rotHold.last || nowRot)) / 1000)); rotHold.last = nowRot; const d = rotHold.dir * ROT_SPEED * rdt; camYawAdd(d); rotHold.applied += Math.abs(d); }
       stepManual(dt, realDt);
       avatar.update(dt, t, realDt);
       checkProximity();
@@ -361,21 +367,23 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     const hit = new THREE.Vector3();
     const canvas = el.canvas;
     canvas.addEventListener('pointerdown', (e) => {
-      drag = { x: e.clientX, y: e.clientY, yaw: house.cam.yaw, moved: 0 };
+      if (drag) return; // 20261221-ctrl1: 이미 시점을 돌리는 손가락이 있으면 다른 손가락은 무시 (멀티터치 안전)
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: house.cam.yaw, moved: 0 };
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     });
     canvas.addEventListener('pointermove', (e) => {
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x;
       drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(e.clientY - drag.y));
       if (drag.moved > 5) house.cam.yaw = drag.yaw - dx * 0.006;
     });
     const endDrag = (e) => {
-      if (drag && drag.moved < 6 && e && e.type === 'pointerup') tapToMove(e, raycaster, groundPlane, hit);
+      if (!drag || (e && e.pointerId != null && e.pointerId !== drag.id)) return;
+      if (drag.moved < 6 && e && e.type === 'pointerup') tapToMove(e, raycaster, groundPlane, hit);
       drag = null;
     };
     canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', () => { drag = null; });
+    canvas.addEventListener('pointercancel', (e) => { if (!drag || e.pointerId === drag.id) drag = null; });
     canvas.addEventListener('wheel', (e) => { house.cam.dist = Math.max(6.2, Math.min(15, house.cam.dist + Math.sign(e.deltaY) * 0.7)); }, { passive: true });
     cleanups.push(() => { try { stage.dispose(); } catch (_) {} });
 
@@ -1337,6 +1345,43 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
   el.slow.addEventListener('click', toggleSlow);
   el.nav.addEventListener('click', () => { S.panelExpanded = !S.panelExpanded; applyPanelUi(); });
   root.querySelector('#lang-select')?.addEventListener('change', (e) => { root.querySelectorAll('[data-lang-label]').forEach((n) => { n.textContent = (e.target.selectedOptions[0] || {}).textContent || ''; }); });
+
+  // ---------- 오른쪽 시선 회전 필(◀ 🔄 ▶) — 톡(≈30°) · 꾹(연속) · 🔄 정면 복귀 (20261221-ctrl1) ----------
+  const ROT_SPEED = 2.1, ROT_TAP_STEP = 0.52;
+  let rotHold = null;
+  const camCtl = root.querySelector('#pg-camctl');
+  function camObj() { return house ? house.cam : null; }
+  function camYawAdd(d) { const c = camObj(); if (c) c.yaw += d; }
+  function endRotHold(e) {
+    if (!rotHold) return;
+    if (e && e.pointerId != null && rotHold.id != null && e.pointerId !== rotHold.id) return;
+    const { btn, applied, dir } = rotHold;
+    rotHold = null; btn.classList.remove('active');
+    if (applied < ROT_TAP_STEP) camYawAdd(dir * (ROT_TAP_STEP - applied));
+  }
+  camCtl?.querySelectorAll('.cam-btn').forEach((btn) => {
+    const kind = btn.dataset.cam;
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    if (kind === 'reset') {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault(); try { btn.blur(); } catch (_) {}
+        camYawAdd(-(camObj() ? camObj().yaw || 0 : 0));
+      });
+      return;
+    }
+    const dir = kind === 'left' ? 1 : -1; // ◀ = 시점 왼쪽 · ▶ = 시점 오른쪽
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.button != null && e.button > 0) return;
+      e.preventDefault();
+      try { btn.setPointerCapture && btn.setPointerCapture(e.pointerId); } catch (_) {}
+      if (rotHold && rotHold.btn) rotHold.btn.classList.remove('active');
+      rotHold = { dir, id: e.pointerId, btn, applied: 0 };
+      btn.classList.add('active');
+    });
+    btn.addEventListener('pointerup', endRotHold);
+    btn.addEventListener('pointercancel', endRotHold);
+    btn.addEventListener('lostpointercapture', endRotHold);
+  });
 
   // 방향 패드 (누르고 있으면 계속 이동 · 톡 누르면 한 걸음)
   const KDIR = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
