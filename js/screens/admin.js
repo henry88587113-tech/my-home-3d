@@ -1,11 +1,11 @@
 // 🏠 우리 집 · 일상 3D — ⚙️ 전용 관리자 · 선생님 (샘플 데이터 배지 + 실제 기록 전환 + 엑셀 .xlsx 내보내기)
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl2';
-import { header, bindHeader, footer } from './common.js?v=20261221-ctrl2';
-import { openModal, closeModal, toast, ICON_X } from '../core/ui.js?v=20261221-ctrl2';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl2';
-import * as store from '../core/store.js?v=20261221-ctrl2';
-import { exportLearningReport } from '../core/excel.js?v=20261221-ctrl2';
-import { ROOM_MAP, ACTIONS, MISSION_MAP, TOTAL_MISSIONS } from '../data/home.js?v=20261221-ctrl2';
+import { t, esc } from '../core/i18n.js?v=20261221-ctrl3';
+import { header, bindHeader, footer } from './common.js?v=20261221-ctrl3';
+import { openModal, closeModal, toast, ICON_X } from '../core/ui.js?v=20261221-ctrl3';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl3';
+import * as store from '../core/store.js?v=20261221-ctrl3';
+import { exportLearningReport } from '../core/excel.js?v=20261221-ctrl3';
+import { ROOM_MAP, ACTIONS, MISSION_MAP, TOTAL_MISSIONS } from '../data/home.js?v=20261221-ctrl3';
 
 function fmtDur(ms) {
   const s = Math.max(0, Math.round((ms || 0) / 1000));
