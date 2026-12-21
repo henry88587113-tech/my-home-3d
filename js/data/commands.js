@@ -4,7 +4,7 @@
 //     "wash hands in bathroom" → [욕실에서 손 씻기]
 //     "거실 불 끄고 침실 가서 침대에 누워" → 2개 공간을 순서대로 실행
 //     "왼쪽으로 가" / "go left" / "멈춰" → 방향 이동·정지
-import { ROOMS, ROOM_MAP, ACTIONS, ACTION_MAP } from './home.js?v=20261221-ctrl4';
+import { ROOMS, ROOM_MAP, ACTIONS, ACTION_MAP } from './home.js?v=20261221-muse1';
 
 export function normOf(s) {
   return String(s || '').toLowerCase().replace(/[\s.,!?~'"“”‘’()\[\]{}·:;\/\\_\-]/g, '');

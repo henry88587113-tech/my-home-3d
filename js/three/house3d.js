@@ -1,8 +1,9 @@
 // 🏠 우리 집 · 일상 3D — 살아 숨 쉬는 밝고 따뜻한 3D 우리 집 (6개 공간 · 창문 햇빛 · 나무 바닥 · 러그 · 벽시계 · 화분)
 // · 모든 것이 코드로 만든 절차적 3D (외부 모델·이미지 파일 0개 → 0원 · 빠른 로딩)
 // · 6개 공간: 🛋️ 거실 · 🍳 주방 · 🚿 욕실 · 🛏️ 침실 · 🚪 현관 · 🧺 세탁실/베란다 (열린 오픈 플랜)
-import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261221-ctrl4';
-import { ROOMS, ROOM_MAP, SPAWN, HOUSE } from '../data/home.js?v=20261221-ctrl4';
+import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261221-muse1';
+import { ROOMS, ROOM_MAP, SPAWN, HOUSE } from '../data/home.js?v=20261221-muse1';
+import { getLang } from '../core/i18n.js?v=20261221-muse1';
 
 function makeRng(seed = 20261220) {
   let s = seed >>> 0;
@@ -18,7 +19,12 @@ const FLOOR_RECTS = {
   laundry:  { x1: 3.26, x2: 10.72, z1: 0.12, z2: 6.24 },
 };
 
-export function createHouse(stage) {
+export async function createHouse(stage, { onProgress } = {}) {
+  const progressTick = async (p) => {
+    if (onProgress) { try { onProgress(p); } catch (_) {} }
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  };
+  const uiRoomName = (r) => (getLang() === 'ko' ? r.ko.name : r.en.name);
   const { scene, camera } = stage;
   const rng = makeRng(20261220);
   const updaters = [];
@@ -113,7 +119,7 @@ export function createHouse(stage) {
   const sun = new THREE.DirectionalLight('#ffe9c2', 1.38);
   sun.position.set(-15, 26, 15);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
   sun.shadow.camera.top = 18; sun.shadow.camera.bottom = -18;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
@@ -123,6 +129,7 @@ export function createHouse(stage) {
   // 집 안을 따뜻하게 채우는 작은 실내 조명 (바닥 반사광 느낌)
   const warmA = new THREE.PointLight('#ffd9a0', 0.26, 22, 1.8); warmA.position.set(-5.5, 3.4, -2.6); scene.add(warmA);
   const warmB = new THREE.PointLight('#ffe6c0', 0.22, 22, 1.8); warmB.position.set(5.5, 3.4, 2.4); scene.add(warmB);
+  await progressTick(0.1);
 
   // ================= 잔디 · 바깥 정원 =================
   const GSIZE = 70;
@@ -258,6 +265,7 @@ export function createHouse(stage) {
   addWindowOnWall('E', 3.6, 1.72, 1.3, 1.15, { curtain: '#a8e0c0' });
 
   // ---------- 창문 햇빛 빛줄기 ----------
+  await progressTick(0.32);
   const beamMat = new THREE.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
   function addBeam(x, z, w, len, rotY, tilt = 0.5) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, len), beamMat);
@@ -305,6 +313,7 @@ export function createHouse(stage) {
   addFrame(-3.55, 2.0, 6.32, Math.PI, 0.78, 0.6, '#f1e6ff', '#7d68cc');
 
   // ================= 공간별 바닥 · 러그 =================
+  await progressTick(0.44);
   const woodTex = canvasTex(512, 512, (ctx, w, h) => {
     ctx.fillStyle = '#c08450'; ctx.fillRect(0, 0, w, h);
     const rows = 8; const ph = h / rows;
@@ -493,6 +502,7 @@ export function createHouse(stage) {
   }
 
   // ================= 🚿 욕실 =================
+  await progressTick(0.58);
   {
     // 세면대 장 (동쪽 벽)
     addBox(scene, 0.72, 0.78, 1.55, '#e9f3f7', 10.22, 0.39, -3.7, { mopts: { rough: 0.6 } });
@@ -580,6 +590,7 @@ export function createHouse(stage) {
   }
 
   // ================= 🚪 현관 =================
+  await progressTick(0.72);
   {
     // 현관문 (남쪽 낮은 커트어웨이 벽 가운데 — 문 상단은 문패로 표시)
     addBox(scene, 1.5, 0.66, 0.18, '#f7e6c4', -0.2, 0.33, 6.3);
@@ -674,9 +685,10 @@ export function createHouse(stage) {
   }
 
   // ================= 공간 이름표 (둥둥 떠 있는 라벨) =================
+  await progressTick(0.82);
   const signs = [];
   ROOMS.forEach((r) => {
-    const sp = makeLabelSprite(`${r.emoji} ${r.ko.name}`, { bg: 'rgba(255,250,240,0.95)', color: '#4a3220', border: r.accent, fontSize: 54, scale: 1.0, h: 0.44 });
+    const sp = makeLabelSprite(`${r.emoji} ${uiRoomName(r)}`, { bg: 'rgba(255,250,240,0.95)', color: '#4a3220', border: r.accent, fontSize: 46, scale: 0.92, h: 0.38 });
     sp.position.set(r.center.x, 3.3, r.center.z);
     scene.add(sp);
     signs.push({ sp, baseY: 3.3, ph: rng() * 6.28 });
@@ -754,16 +766,43 @@ export function createHouse(stage) {
   let guideTargetId = null;
 
   // ================= 카메라 (3인칭 추적 + 드래그 회전) =================
-  const cam = { yaw: 0, dist: 9.5, height: 6.35, target: new THREE.Vector3(SPAWN.x, 0.95, SPAWN.z) };
+  await progressTick(0.92);
+  // 카메라 거리 하한 · 방 경계/벽 클램프 — 드래그해도 벽 밖으로 나가 화면을 가리지 않아요.
+  // 남쪽은 인형의 집처럼 낮게 잘라 둔 커트어웨이 벽이라 바깥(개방감 있는 기본 시점)을 허용합니다.
+  const CAM_BOUNDS = { minX: HOUSE.minX - 0.45, maxX: HOUSE.maxX + 0.45, minZ: HOUSE.minZ - 0.3, maxZ: 12.5 };
+  const CAM_MIN_DIST = 6.2, CAM_MAX_DIST = 15, CAM_BASE_HEIGHT = 6.35, CAM_MIN_R = 4.2;
+  const cam = { yaw: 0, dist: 9.5, height: CAM_BASE_HEIGHT, target: new THREE.Vector3(SPAWN.x, 0.95, SPAWN.z) };
   let avatarRef = null;
   function setAvatar(av) { avatarRef = av; }
   function updateCamera(dt) {
     const p = avatarRef ? avatarRef.position : { x: SPAWN.x, y: 0, z: SPAWN.z };
-    const offX = Math.sin(cam.yaw) * cam.dist; const offZ = Math.cos(cam.yaw) * cam.dist;
-    const cx = p.x + offX; const cz = p.z + offZ;
-    const desired = new THREE.Vector3(cx, cam.height, cz);
+    const dist = Math.max(CAM_MIN_DIST, Math.min(CAM_MAX_DIST, cam.dist));
+    const offX = Math.sin(cam.yaw) * dist; const offZ = Math.cos(cam.yaw) * dist;
+    // 목표(아바타) → 카메라 방향을 방 경계(벽) 안에서 가능한 만큼만 따라가고,
+    // 벽에 막혀 가로 거리가 짧아지면 카메라를 위로 올려 시야를 유지해요.
+    let s = 1;
+    if (offX > 0) s = Math.min(s, (CAM_BOUNDS.maxX - p.x) / offX);
+    else if (offX < 0) s = Math.min(s, (CAM_BOUNDS.minX - p.x) / offX);
+    if (offZ > 0) s = Math.min(s, (CAM_BOUNDS.maxZ - p.z) / offZ);
+    else if (offZ < 0) s = Math.min(s, (CAM_BOUNDS.minZ - p.z) / offZ);
+    s = Math.max(0.04, Math.min(1, s));
+    const cx = p.x + offX * s; const cz = p.z + offZ * s;
+    const hd = dist * s;
+    const lift = Math.max(0, dist - hd) * 0.85;
+    const desired = new THREE.Vector3(cx, cam.height + lift, cz);
     camera.position.lerp(desired, 1 - Math.exp(-dt * 3.4));
+    // 보간 중에도 벽 밖으로 절대 나가지 않게 한 번 더 단단히 고정
+    camera.position.x = Math.max(CAM_BOUNDS.minX, Math.min(CAM_BOUNDS.maxX, camera.position.x));
+    camera.position.z = Math.max(CAM_BOUNDS.minZ, Math.min(CAM_BOUNDS.maxZ, camera.position.z));
+    camera.position.y = Math.max(1.6, camera.position.y);
     cam.target.lerp(new THREE.Vector3(p.x, 0.95, p.z), 1 - Math.exp(-dt * 4.6));
+    // 카메라 ↔ 시선 대상 최소 거리 보장 (아바타 몸속으로 들어가지 않게)
+    const dx = camera.position.x - cam.target.x; const dy = camera.position.y - cam.target.y; const dz = camera.position.z - cam.target.z;
+    const d3 = Math.hypot(dx, dy, dz);
+    if (d3 < CAM_MIN_R) {
+      const k = CAM_MIN_R / (d3 || 1);
+      camera.position.set(Math.max(CAM_BOUNDS.minX, Math.min(CAM_BOUNDS.maxX, cam.target.x + dx * k)), Math.max(1.6, cam.target.y + Math.max(0.6, dy) * k), Math.max(CAM_BOUNDS.minZ, Math.min(CAM_BOUNDS.maxZ, cam.target.z + dz * k)));
+    }
     camera.lookAt(cam.target);
   }
   camera.position.set(SPAWN.x, cam.height, SPAWN.z + cam.dist);
@@ -875,6 +914,14 @@ export function createHouse(stage) {
 
   return {
     handles, obstacles, collide, setTarget, celebrate, burst, pulseRing, setAvatar, cam, update, dispose, SPAWN,
+    camBounds: CAM_BOUNDS, camMinDist: CAM_MIN_R,
+    cameraInfo: () => ({
+      x: +camera.position.x.toFixed(3), y: +camera.position.y.toFixed(3), z: +camera.position.z.toFixed(3),
+      tx: +cam.target.x.toFixed(3), ty: +cam.target.y.toFixed(3), tz: +cam.target.z.toFixed(3),
+      dist3d: +Math.hypot(camera.position.x - cam.target.x, camera.position.y - cam.target.y, camera.position.z - cam.target.z).toFixed(3),
+      inBounds: camera.position.x >= CAM_BOUNDS.minX - 1e-3 && camera.position.x <= CAM_BOUNDS.maxX + 1e-3 && camera.position.z >= CAM_BOUNDS.minZ - 1e-3 && camera.position.z <= CAM_BOUNDS.maxZ + 1e-3,
+      yaw: cam.yaw,
+    }),
     frontOf: (id) => (handles[id] ? handles[id].front : null),
     posOf: (id) => (handles[id] ? handles[id].pos : null),
   };

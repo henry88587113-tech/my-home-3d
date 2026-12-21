@@ -829,7 +829,7 @@ body.slow-mode .mc-hint { font-size: 13px; }
   .tile2d.room2d .t2e2 { display: none; }
 }
 
-/* 📱 20261221-landscape1: 가로 태블릿/폰(짧은 높이, 예: 915×412)에서 미션 카드가 좌하단 이동 패드·우하단 장소 칩과 겹치지 않게 가운데로 */
+/* 📱 20261221-muse1: 가로 태블릿/폰(짧은 높이, 예: 915×412)에서 미션 카드가 좌하단 이동 패드·우하단 장소 칩과 겹치지 않게 가운데로 */
 @media (orientation: landscape) and (max-height: 500px) {
   .mission-card { left: 144px; right: 94px; padding: 6px 10px 6px; }
   .mc-phrase { font-size: 16px; margin-top: 2px; }
@@ -852,4 +852,35 @@ body.slow-mode .mc-hint { font-size: 13px; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .cam-ctl { display: none; }
+}
+
+/* ================= 20261221-muse1: 로딩 진행 표시 · 언어 라벨 · 토스트/칩 정리 ================= */
+.load-veil { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(circle at 50% 22%, #fff6e6 0%, #ffe9d2 45%, #f6d3b3 100%);
+  transition: opacity .35s ease; }
+.load-veil.done { opacity: 0; pointer-events: none; }
+.load-card { width: min(360px, 92%); background: rgba(255, 255, 255, .96); border: 2px solid #f0cfa8; border-radius: 24px;
+  padding: 22px 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 9px;
+  box-shadow: 0 18px 44px rgba(122, 72, 30, .22); text-align: center; }
+.load-emoji { font-size: 42px; line-height: 1; animation: loadBob 1.4s ease-in-out infinite; }
+@keyframes loadBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.load-title { font-size: 15.5px; font-weight: 900; color: #5a3820; }
+.load-bar { width: 100%; height: 12px; border-radius: 999px; background: #f3e2cd; overflow: hidden; box-shadow: inset 0 1px 2px rgba(90, 56, 32, .16); }
+.load-bar > i { display: block; height: 100%; width: 6%; border-radius: 999px; background: linear-gradient(90deg, #ffb703, #e0733a);
+  transition: width .22s ease; }
+.load-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: #7a5232; }
+.load-row b { color: #b45309; font-size: 13px; }
+.load-tip { font-size: 11px; color: #9a7a5e; font-weight: 700; line-height: 1.35; }
+.learn-lang .ll-label { font-size: 10px; font-weight: 900; color: #8a5a3c; padding: 0 3px 0 8px; white-space: nowrap; letter-spacing: -.2px; }
+.site-foot .foot-admin { font-size: 13px; opacity: .62; text-decoration: none; }
+.site-foot .foot-admin:hover { opacity: 1; }
+/* 플레이 화면 토스트가 하단 도크·예시 칩을 가리지 않게 위로 */
+body.play-mode #toast-root { bottom: 178px; }
+@media (min-width: 981px) { body.play-mode #toast-root { bottom: 150px; } }
+/* 예시 칩이 잘리지 않도록 항상 줄바꿈해서 전부 보여 줘요 */
+.vcmd-chips { flex-wrap: wrap; overflow-x: visible; row-gap: 4px; }
+.vcmd-chips .vcmd-chip { flex: 0 1 auto; }
+/* 좁은 화면: 모드 B 예시 칩을 두 줄로 모두 보여 줘요 */
+@media (max-width: 720px) {
+  .learn-lang .ll-label { font-size: 9px; padding: 0 1px 0 6px; }
 }

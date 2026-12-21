@@ -1,23 +1,24 @@
 // 🏠 우리 집 · 일상 3D — 🎒 내 스티커 도감 (6개 공간 · 모은 생활 스티커 + 한/영 문장 🔊 다시 듣기)
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl4';
-import { header, bindHeader, footer } from './common.js?v=20261221-ctrl4';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl4';
-import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl4';
-import * as store from '../core/store.js?v=20261221-ctrl4';
-import { ROOMS, ROOM_MAP, MISSION_MAP } from '../data/home.js?v=20261221-ctrl4';
-import { fmtDate as fmtTs } from '../core/ui.js?v=20261221-ctrl4';
+import { t, esc } from '../core/i18n.js?v=20261221-muse1';
+import { header, bindHeader, footer, uiRoom } from './common.js?v=20261221-muse1';
+import * as sfx from '../core/sfx.js?v=20261221-muse1';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-muse1';
+import * as store from '../core/store.js?v=20261221-muse1';
+import { ROOMS, ROOM_MAP, MISSION_MAP } from '../data/home.js?v=20261221-muse1';
+import { fmtDate as fmtTs } from '../core/ui.js?v=20261221-muse1';
 
 function stickerCard(r) {
   const p = ROOM_MAP[r.roomId] || { emoji: '⭐', accent: '#e0733a', ko: { name: '' } };
   const m = r.missionId && MISSION_MAP[r.missionId] ? MISSION_MAP[r.missionId] : null;
+  const learn = store.getLearningLang();
   return `
     <article class="sticker-card" data-sid="${esc(r.id)}" style="--c:${p.accent}">
       <div class="sc-top">
         <div class="sc-medal" aria-hidden="true"><span>${r.emoji || '⭐'}</span></div>
         <div class="sc-title">
           <b>${esc(r.labelKo || '')} <small>${esc(r.labelEn || '')}</small></b>
-          <span class="sc-room">${p.emoji} ${esc(p.roomNameKo || p.ko.name)} · ${esc(fmtTs(r.ts))}</span>
-          <span class="sc-mission">${m ? '🎯 ' + esc(m.ko.title) : esc(t('stickers.freeCmd'))}</span>
+          <span class="sc-room">${p.emoji} ${esc(uiRoom(p))} · ${esc(fmtTs(r.ts))}</span>
+          <span class="sc-mission">${m ? '🎯 ' + esc(m[learn] ? m[learn].title : m.ko.title) : esc(t('stickers.freeCmd'))}</span>
         </div>
         <span class="sc-no">#${esc(r.no || '')}</span>
       </div>
@@ -37,14 +38,14 @@ export function mountStickers(root, { rerender } = {}) {
     if (!list.length) {
       return `<div class="bag-place locked" data-place="${p.id}" style="--c:${p.accent}">
         <div class="bp-emoji">${p.emoji}</div>
-        <div class="bp-body"><b>???</b><small>${esc(t('stickers.lockedTitle'))}</small><span>${esc(p.ko.name)} · ${esc(p.en.name)}</span></div>
+        <div class="bp-body"><b>???</b><small>${esc(t('stickers.lockedTitle'))}</small><span>${esc(uiRoom(p))}</span></div>
       </div>`;
     }
     const last = list[0];
     return `<div class="bag-place got" data-place="${p.id}" style="--c:${p.accent}">
       <div class="bp-emoji">${p.emoji}</div>
       <div class="bp-body">
-        <b>${esc(p.ko.name)} <small>${esc(p.en.name)}</small></b>
+        <b>${esc(uiRoom(p))}</b>
         <span class="bp-count">⭐ ${esc(t('stickers.countN', { n: list.length }))}</span>
         <div class="bp-sentence">
           <button type="button" class="bp-say" data-say="ko" data-id="${esc(last.id)}">🇰🇷 🔊</button>

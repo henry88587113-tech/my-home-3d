@@ -1,6 +1,6 @@
 // 🏠 우리 집 · 일상 3D — PWA 앱 설치 (📲 앱 설치 버튼 · beforeinstallprompt · iOS/Android/PC 3단계 안내 모달)
-import { openModal, closeModal } from './ui.js?v=20261221-ctrl4';
-import { t } from './i18n.js?v=20261221-ctrl4';
+import { openModal, closeModal } from './ui.js?v=20261221-muse1';
+import { t } from './i18n.js?v=20261221-muse1';
 
 let deferredPrompt = null;
 let installed = false;
