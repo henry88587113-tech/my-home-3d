@@ -268,4 +268,8 @@ export const DICT = {
   'cam.left': ['왼쪽으로 시선 돌리기', 'Turn view left', '視点を左へ回す', '向左转动视角', 'Xoay góc nhìn sang trái', 'Putar pandangan ke kiri', 'Girar vista a la izquierda'],
   'cam.right': ['오른쪽으로 시선 돌리기', 'Turn view right', '視点を右へ回す', '向右转动视角', 'Xoay góc nhìn sang phải', 'Putar pandangan ke kanan', 'Girar vista a la derecha'],
   'cam.reset': ['시선 초기화', 'Reset view', '視点をリセット', '重置视角', 'Đặt lại góc nhìn', 'Atur ulang pandangan', 'Restablecer vista'],
+  // ---------- 20261221-ctrl1: EN 라벨·퀵칩 장소명 한글 누출 제거 ----------
+  'play.canvasAria': ['3D 우리 집', '3D home', '3Dのわが家', '3D我的家', 'Ngôi nhà 3D', 'Rumah 3D', 'Mi casa 3D'],
+  'play.brandKo': ['말문클릭', 'MalmunClick', 'マルムンクリック', 'MalmunClick', 'MalmunClick', 'MalmunClick', 'MalmunClick'],
+  'play.brandEn': ['영고', 'YoungGo', 'ヨンゴ', 'YoungGo', 'YoungGo', 'YoungGo', 'YoungGo'],
 };

@@ -1,8 +1,8 @@
 // 🏠 우리 집 · 일상 3D — 살아 숨 쉬는 밝고 따뜻한 3D 우리 집 (6개 공간 · 창문 햇빛 · 나무 바닥 · 러그 · 벽시계 · 화분)
 // · 모든 것이 코드로 만든 절차적 3D (외부 모델·이미지 파일 0개 → 0원 · 빠른 로딩)
 // · 6개 공간: 🛋️ 거실 · 🍳 주방 · 🚿 욕실 · 🛏️ 침실 · 🚪 현관 · 🧺 세탁실/베란다 (열린 오픈 플랜)
-import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261221-ctrl1';
-import { ROOMS, ROOM_MAP, SPAWN, HOUSE } from '../data/home.js?v=20261221-ctrl1';
+import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261221-ctrl2';
+import { ROOMS, ROOM_MAP, SPAWN, HOUSE } from '../data/home.js?v=20261221-ctrl2';
 
 function makeRng(seed = 20261220) {
   let s = seed >>> 0;
