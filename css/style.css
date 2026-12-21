@@ -828,3 +828,12 @@ body.slow-mode .mc-hint { font-size: 13px; }
   .tile2d.room2d .t2n { font-size: 10.5px; }
   .tile2d.room2d .t2e2 { display: none; }
 }
+
+/* 📱 20261221-landscape1: 가로 태블릿/폰(짧은 높이, 예: 915×412)에서 미션 카드가 좌하단 이동 패드·우하단 장소 칩과 겹치지 않게 가운데로 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .mission-card { left: 144px; right: 94px; padding: 6px 10px 6px; }
+  .mc-phrase { font-size: 16px; margin-top: 2px; }
+  .mc-hint { font-size: 11px; }
+  .mc-step { font-size: 11.5px; padding: 3px 8px; margin-top: 3px; }
+  .mc-dots { margin-top: 2px; }
+}
